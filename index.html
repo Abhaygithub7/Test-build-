@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath - Personalized Learning for Indian Students</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        #vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div id="vanta-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i data-feather="compass" class="text-indigo-600 mr-2"></i>
+                    <span class="text-xl font-bold text-indigo-600">CareerPath</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-gray-700 hover:text-indigo-600">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600">About</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl" data-aos="fade-down">
+                Shape Your Career with <span class="text-indigo-600">Indian Market Insights</span>
+            </h1>
+            <p class="mt-5 max-w-xl mx-auto text-xl text-gray-500" data-aos="fade-up" data-aos-delay="100">
+                Get personalized career guidance based on your skills, aspirations, and the latest Indian job market trends.
+            </p>
+            <div class="mt-10" data-aos="fade-up" data-aos-delay="200">
+                <button id="get-started-btn" class="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10 transition duration-300 transform hover:scale-105">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Domain Selection (Step 1) -->
+    <div id="step-1" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl" data-aos="fade-down">
+                Choose Your Domain
+            </h2>
+            <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500" data-aos="fade-up">
+                Select the field that aligns with your interests and aspirations
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Tech Card -->
+            <div class="domain-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300 cursor-pointer" data-domain="tech" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-6">
+                    <div class="flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mx-auto">
+                        <i data-feather="code" class="text-indigo-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="mt-4 text-lg font-medium text-center text-gray-900">Technology</h3>
+                    <p class="mt-2 text-sm text-gray-500 text-center">Software, AI, Data Science, Cybersecurity</p>
+                </div>
+            </div>
+            
+            <!-- Public Administration Card -->
+            <div class="domain-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300 cursor-pointer" data-domain="public-admin" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-6">
+                    <div class="flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mx-auto">
+                        <i data-feather="users" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="mt-4 text-lg font-medium text-center text-gray-900">Public Administration</h3>
+                    <p class="mt-2 text-sm text-gray-500 text-center">Civil Services, Policy Making, Governance</p>
+                </div>
+            </div>
+            
+            <!-- Law Card -->
+            <div class="domain-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300 cursor-pointer" data-domain="law" data-aos="fade-up" data-aos-delay="300">
+                <div class="p-6">
+                    <div class="flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mx-auto">
+                        <i data-feather="gavel" class="text-red-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="mt-4 text-lg font-medium text-center text-gray-900">Law</h3>
+                    <p class="mt-2 text-sm text-gray-500 text-center">Corporate, Criminal, Intellectual Property</p>
+                </div>
+            </div>
+            
+            <!-- Journalism Card -->
+            <div class="domain-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300 cursor-pointer" data-domain="journalism" data-aos="fade-up" data-aos-delay="400">
+                <div class="p-6">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mx-auto">
+                        <i data-feather="mic" class="text-blue-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="mt-4 text-lg font-medium text-center text-gray-900">Journalism</h3>
+                    <p class="mt-2 text-sm text-gray-500 text-center">Digital Media, Broadcast, Investigative</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Assessment (Step 2) -->
+    <div id="step-2" class="hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-extrabold text-gray-900" id="domain-title">Your Skills in <span class="text-indigo-600">Technology</span></h2>
+                <p class="mt-2 text-gray-500">Select the skills you currently possess</p>
+            </div>
+            
+            <div id="skills-container" class="space-y-4">
+                <!-- Skills will be dynamically inserted here based on domain -->
+            </div>
+            
+            <div class="mt-8 flex justify-between">
+                <button class="back-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                    Back
+                </button>
+                <button class="next-btn px-4 py-2 border border-transparent rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                    Next
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Path Selection (Step 3) -->
+    <div id="step-3" class="hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-extrabold text-gray-900">Preferred Career Path</h2>
+                <p class="mt-2 text-gray-500">What's your ideal career trajectory in this domain?</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="relative flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="path-entrepreneur" name="career-path" type="radio" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300" value="entrepreneur">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="path-entrepreneur" class="font-medium text-gray-700">Entrepreneur/Startup Founder</label>
+                        <p class="text-gray-500">Build your own company or startup in this domain</p>
+                    </div>
+                </div>
+                
+                <div class="relative flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="path-corporate" name="career-path" type="radio" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300" value="corporate">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="path-corporate" class="font-medium text-gray-700">Corporate Professional</label>
+                        <p class="text-gray-500">Climb the corporate ladder in established companies</p>
+                    </div>
+                </div>
+                
+                <div class="relative flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="path-freelancer" name="career-path" type="radio" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300" value="freelancer">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="path-freelancer" class="font-medium text-gray-700">Freelancer/Consultant</label>
+                        <p class="text-gray-500">Work independently with multiple clients</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-between">
+                <button class="back-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                    Back
+                </button>
+                <button class="next-btn px-4 py-2 border border-transparent rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                    Analyze Market Trends
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Analysis (Step 4) -->
+    <div id="step-4" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Market Analysis & Career Paths</h2>
+            <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500">Based on current Indian market trends and your profile</p>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <!-- Safe Path -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-green-50 px-6 py-4">
+                    <h3 class="text-lg font-medium text-green-800">Safe Path</h3>
+                    <p class="mt-1 text-sm text-green-600">Low Risk • Steady Growth</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-green-100 rounded-full p-2">
+                            <i data-feather="shield" class="text-green-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Job Security</p>
+                            <p class="text-sm text-gray-500">High stability with established companies</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-green-100 rounded-full p-2">
+                            <i data-feather="trending-up" class="text-green-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Growth Potential</p>
+                            <p class="text-sm text-gray-500">Steady 10-15% annual growth</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-green-100 rounded-full p-2">
+                            <i data-feather="dollar-sign" class="text-green-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Salary Range</p>
+                            <p class="text-sm text-gray-500">₹6-15 LPA (Entry to Mid-level)</p>
+                        </div>
+                    </div>
+                    <button class="mt-6 w-full select-path-btn px-4 py-2 border border-green-600 rounded-md text-green-700 bg-white hover:bg-green-50" data-path="safe">
+                        Select This Path
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Balanced Path -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-blue-50 px-6 py-4">
+                    <h3 class="text-lg font-medium text-blue-800">Balanced Path</h3>
+                    <p class="mt-1 text-sm text-blue-600">Moderate Risk • Good Growth</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-blue-100 rounded-full p-2">
+                            <i data-feather="activity" class="text-blue-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Market Demand</p>
+                            <p class="text-sm text-gray-500">Growing sectors with good opportunities</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-blue-100 rounded-full p-2">
+                            <i data-feather="trending-up" class="text-blue-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Growth Potential</p>
+                            <p class="text-sm text-gray-500">15-25% annual growth potential</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-blue-100 rounded-full p-2">
+                            <i data-feather="dollar-sign" class="text-blue-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Salary Range</p>
+                            <p class="text-sm text-gray-500">₹8-20 LPA (Entry to Mid-level)</p>
+                        </div>
+                    </div>
+                    <button class="mt-6 w-full select-path-btn px-4 py-2 border border-blue-600 rounded-md text-blue-700 bg-white hover:bg-blue-50" data-path="balanced">
+                        Select This Path
+                    </button>
+                </div>
+            </div>
+            
+            <!-- High Growth Path -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-purple-50 px-6 py-4">
+                    <h3 class="text-lg font-medium text-purple-800">High Growth Path</h3>
+                    <p class="mt-1 text-sm text-purple-600">High Risk • Exponential Growth</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-purple-100 rounded-full p-2">
+                            <i data-feather="zap" class="text-purple-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Innovation</p>
+                            <p class="text-sm text-gray-500">Cutting-edge technologies/approaches</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-purple-100 rounded-full p-2">
+                            <i data-feather="trending-up" class="text-purple-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Growth Potential</p>
+                            <p class="text-sm text-gray-500">25-50%+ annual growth potential</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-purple-100 rounded-full p-2">
+                            <i data-feather="dollar-sign" class="text-purple-600 w-5 h-5"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Salary Range</p>
+                            <p class="text-sm text-gray-500">₹12-50+ LPA (Entry to Mid-level)</p>
+                        </div>
+                    </div>
+                    <button class="mt-6 w-full select-path-btn px-4 py-2 border border-purple-600 rounded-md text-purple-700 bg-white hover:bg-purple-50" data-path="high-growth">
+                        Select This Path
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 flex justify-center">
+            <button class="back-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Infographic (Step 5) -->
+    <div id="step-5" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 px-6 py-4">
+                <h2 class="text-xl font-medium text-white">Your Career Path Infographic</h2>
+            </div>
+            <div class="p-6">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/2">
+                        <h3 class="text-lg font-medium text-gray-900" id="path-title">Balanced Path in Technology</h3>
+                        <p class="mt-2 text-gray-500">Here's your personalized analysis based on Indian market trends</p>
+                        
+                        <div class="mt-6 space-y-4">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Key Skills Needed</h4>
+                                <div id="key-skills" class="mt-2 flex flex-wrap gap-2">
+                                    <!-- Skills will be dynamically inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Top Companies Hiring</h4>
+                                <div id="top-companies" class="mt-2">
+                                    <!-- Companies will be dynamically inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Salary Projection (5 Years)</h4>
+                                <div class="mt-2">
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-indigo-600 h-2.5 rounded-full progress-bar" style="width: 0%" id="salary-progress"></div>
+                                    </div>
+                                    <p class="mt-1 text-sm text-gray-500" id="salary-text">Projected growth: ₹8L → ₹20L</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0 md:pl-6">
+                        <div class="bg-gray-50 rounded-lg p-4 h-full">
+                            <h4 class="text-sm font-medium text-gray-900 mb-3">Market Demand Trend</h4>
+                            <div class="bg-white p-3 rounded border border-gray-200">
+                                <img src="http://static.photos/technology/640x360/42" alt="Market trend chart" class="w-full h-auto rounded">
+                            </div>
+                            <p class="mt-3 text-sm text-gray-500">The demand for this career path is expected to grow by 18% annually in India over the next 5 years.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h3 class="text-lg font-medium text-gray-900">Next Steps</h3>
+                    <p class="mt-2 text-gray-500">Let's create your personalized learning roadmap</p>
+                    
+                    <div class="mt-6">
+                        <button class="next-btn px-4 py-2 border border-transparent rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Create Learning Roadmap
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Preferences (Step 6) -->
+    <div id="step-6" class="hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-extrabold text-gray-900">Learning Preferences</h2>
+                <p class="mt-2 text-gray-500">Customize your learning experience</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Learning Pace</label>
+                    <div class="mt-1 grid grid-cols-3 gap-3">
+                        <button class="pace-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50" data-pace="slow">
+                            Slow (6-12 months)
+                        </button>
+                        <button class="pace-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 active-pace" data-pace="moderate">
+                            Moderate (3-6 months)
+                        </button>
+                        <button class="pace-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50" data-pace="fast">
+                            Fast (1-3 months)
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Resource Type</label>
+                    <div class="mt-1 grid grid-cols-3 gap-3">
+                        <button class="resource-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50" data-resource="free">
+                            Free Resources
+                        </button>
+                        <button class="resource-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 active-resource" data-resource="fa">
+                            Free + Affordable
+                        </button>
+                        <button class="resource-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50" data-resource="paid">
+                            Premium Resources
+                        </button>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-500">Affordable options include government programs and subsidized courses</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-between">
+                <button class="back-btn px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                    Back
+                </button>
+                <button class="next-btn px-4 py-2 border border-transparent rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                    Generate Roadmap
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Roadmap (Step 7) -->
+    <div id="step-7" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 px-6 py-4">
+                <h2 class="text-xl font-medium text-white">Your Personalized Learning Roadmap</h2>
+            </div>
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900" id="roadmap-title">Technology Career Path</h3>
+                        <p class="mt-1 text-sm text-gray-500" id="roadmap-subtitle">Moderate pace • Free + Affordable resources</p>
+                    </div>
+                    <button class="px-4 py-2 border border-indigo-600 rounded-md text-indigo-700 bg-white hover:bg-indigo-50 flex items-center">
+                        <i data-feather="download" class="w-4 h-4 mr-2"></i>
+                        Download PDF
+                    </button>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Phase 1 -->
+                    <div class="border-l-4 border-indigo-200 pl-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                <i data-feather="flag" class="text-indigo-600 w-5 h-5"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Phase 1: Foundation (Month 1-2)</h4>
+                                <p class="mt-1 text-sm text-gray-500">Build core competencies and fundamental knowledge</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 ml-8 space-y-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Complete "Introduction to Programming" on NPTEL</p>
+                                    <p class="mt-1 text-xs text-gray-500">Free • 4 weeks • Certification available</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Attend "Tech Fundamentals" workshop by NSDC</p>
+                                    <p class="mt-1 text-xs text-gray-500">Subsidized • 2 days • Hands-on training</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Build 3 small projects for portfolio</p>
+                                    <p class="mt-1 text-xs text-gray-500">Self-paced • GitHub repository recommended</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phase 2 -->
+                    <div class="border-l-4 border-indigo-200 pl-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                <i data-feather="layers" class="text-indigo-600 w-5 h-5"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Phase 2: Intermediate (Month 3-4)</h4>
+                                <p class="mt-1 text-sm text-gray-500">Develop specialized skills and practical knowledge</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 ml-8 space-y-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Complete "Advanced Web Development" course on Udemy</p>
+                                    <p class="mt-1 text-xs text-gray-500">Affordable (₹499) • 6 weeks • 30 hours content</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Participate in hackathons and coding competitions</p>
+                                    <p class="mt-1 text-xs text-gray-500">Free • Great for networking and experience</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Complete internship or freelance project</p>
+                                    <p class="mt-1 text-xs text-gray-500">Gain real-world experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phase 3 -->
+                    <div class="border-l-4 border-indigo-200 pl-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                <i data-feather="award" class="text-indigo-600 w-5 h-5"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Phase 3: Advanced (Month 5-6)</h4>
+                                <p class="mt-1 text-sm text-gray-500">Master advanced concepts and job-ready skills</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 ml-8 space-y-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Complete "System Design" specialization</p>
+                                    <p class="mt-1 text-xs text-gray-500">Free resources + paid mentorship available</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Build and deploy a full-stack application</p>
+                                    <p class="mt-1 text-xs text-gray-500">Showcase project for job applications</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="flex-shrink-0 h-5 w-5 text-indigo-500 mt-1">
+                                    <i data-feather="check-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Prepare for interviews with mock sessions</p>
+                                    <p class="mt-1 text-xs text-gray-500">Use free platforms like Pramp or InterviewBit</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h3 class="text-lg font-medium text-gray-900">Additional Resources</h3>
+                    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="text-sm font-medium text-gray-900">Government Schemes</h4>
+                            <p class="mt-1 text-sm text-gray-500">Explore PMKVY and other skill development programs</p>
+                            <button class="mt-2 text-sm text-indigo-600 hover:text-indigo-500 flex items-center">
+                                Learn more <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="text-sm font-medium text-gray-900">Scholarships</h4>
+                            <p class="mt-1 text-sm text-gray-500">Check eligibility for various tech education scholarships</p>
+                            <button class="mt-2 text-sm text-indigo-600 hover:text-indigo-500 flex items-center">
+                                Learn more <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button class="px-6 py-3 border border-transparent rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                        Start Your Journey Today
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-16">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">CareerPath</h3>
+                    <p class="mt-4 text-sm text-gray-400">Empowering Indian students with data-driven career guidance and personalized learning paths.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Quick Links</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Domains</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Technology</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Public Administration</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Law</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-white">Journalism</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Connect</h3>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-sm text-gray-400">Email: support@careerpath.in</p>
+                        <p class="text-sm text-gray-400 mt-1">Phone: +91 98765 43210</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700">
+                <p class="text-sm text-gray-400 text-center">&copy; 2023 CareerPath. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        // Initialize Vanta.js background
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x4f46e5,
+            backgroundColor: 0xf8fafc,
+            size: 0.8
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Domain skills data
+        const domainSkills = {
+            'tech': ['Programming', 'Data Structures', 'Algorithms', 'Web Development', 'Mobile Development', 'Cloud Computing', 'AI/ML', 'Cybersecurity', 'Database Management', 'DevOps'],
+            'public-admin': ['Policy Analysis', 'Public Speaking', 'Report Writing', 'Research', 'Leadership', 'Project Management', 'Legal Knowledge', 'Budgeting', 'Stakeholder Management', 'Administration'],
+            'law': ['Legal Research', 'Contract Drafting', 'Litigation', 'Corporate Law', 'IPR', 'Constitutional Law', 'Arbitration', 'Legal Writing', 'Client Counseling', 'Case Analysis'],
+            'journalism': ['News Writing', 'Interviewing', 'Research', 'Editing', 'Multimedia Storytelling', 'Social Media', 'Investigative Reporting', 'Feature Writing', 'Photojournalism', 'Broadcast Journalism']
+        };
+
+        // Current state
+        let currentState = {
+            domain: null,
+            skills: [],
+            careerPath: null,
+            marketPath: null,
+            learningPace: 'moderate',
+            resourceType: 'fa'
+        };
+
+        // DOM elements
+        const steps = {
+            1: document.getElementById('step-1'),
+            2: document.getElementById('step-2'),
+            3: document.getElementById('step-3'),
+            4: document.getElementById('step-4'),
+            5: document.getElementById('step-5'),
+            6: document.getElementById('step-6'),
+            7: document.getElementById('step-7')
+        };
+
+        // Navigation functions
+        function showStep(stepNumber) {
+            Object.values(steps).forEach(step => step.classList.add('hidden'));
+            steps[stepNumber].classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Event listeners
+        document.getElementById('get-started-btn').addEventListener('click', () => {
+            showStep(1);
+        });
+
+        // Domain selection
+        document.querySelectorAll('.domain-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const domain = card.getAttribute('data-domain');
+                currentState.domain = domain;
+                
+                // Update domain title
+                document.getElementById('domain-title').innerHTML = `Your Skills in <span class="text-indigo-600">${getDomainName(domain)}</span>`;
+                
+                // Populate skills
+                const skillsContainer = document.getElementById('skills-container');
+                skillsContainer.innerHTML = '';
+                
+                domainSkills[domain].forEach(skill => {
+                    const skillElement = document.createElement('div');
+                    skillElement.className = 'relative flex items-start';
+                    skillElement.innerHTML = `
+                        <div class="flex items-center h-5">
+                            <input id="skill-${skill.toLowerCase().replace(' ', '-')}" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="skill-${skill.toLowerCase().replace(' ', '-')}" class="font-medium text-gray-700">${skill}</label>
+                        </div>
+                    `;
+                    skillsContainer.appendChild(skillElement);
+                    
+                    // Add event listener to track selected skills
+                    const checkbox = skillElement.querySelector('input');
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) {
+                            currentState.skills.push(skill);
+                        } else {
+                            currentState.skills = currentState.skills.filter(s => s !== skill);
+                        }
+                    });
+                });
+                
+                showStep(2);
+            });
+        });
+
+        // Career path selection
+        document.querySelectorAll('input[name="career-path"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                currentState.careerPath = radio.value;
+            });
+        });
+
+        // Next button functionality
+        document.querySelectorAll('.next-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const currentStep = Object.keys(steps).find(key => !steps[key].classList.contains('hidden'));
+                
+                if (currentStep === '2' && currentState.skills.length === 0) {
+                    alert('Please select at least one skill');
+                    return;
+                }
+                
+                if (currentStep === '3' && !currentState.careerPath) {
+                    alert('Please select a career path');
+                    return;
+                }
+                
+                showStep(parseInt(currentStep) + 1);
+                
+                // Special handling for step 5 (infographic)
+                if (currentStep === '4') {
+                    updateInfographic();
+                }
+                
+                // Special handling for step 7 (roadmap)
+                if (currentStep === '6') {
+                    updateRoadmap();
+                }
+            });
+        });
+
+        // Back button functionality
+        document.querySelectorAll('.back-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const currentStep = Object.keys(steps).find(key => !steps[key].classList.contains('hidden'));
+                showStep(parseInt(currentStep) - 1);
+            });
+        });
+
+        // Market path selection
+        document.querySelectorAll('.select-path-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentState.marketPath = btn.getAttribute('data-path');
+                showStep(5);
+            });
+        });
+
+        // Learning pace selection
+        document.querySelectorAll('.pace-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pace-btn').forEach(b => b.classList.remove('bg-indigo-50', 'border-indigo-500', 'text-indigo-700'));
+                btn.classList.add('bg-indigo-50', 'border-indigo-500', 'text-indigo-700');
+                currentState.learningPace = btn.getAttribute('data-pace');
+            });
+        });
+
+        // Resource type selection
+        document.querySelectorAll('.resource-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.resource-btn').forEach(b => b.classList.remove('bg-indigo-50', 'border-indigo-500', 'text-indigo-700'));
+                btn.classList.add('bg-indigo-50', 'border-indigo-500', 'text-indigo-700');
+                currentState.resourceType = btn.getAttribute('data-resource');
+            });
+        });
+
+        // Helper functions
+        function getDomainName(domain) {
+            const names = {
+                'tech': 'Technology',
+                'public-admin': 'Public Administration',
+                'law': 'Law',
+                'journalism': 'Journalism'
+            };
+            return names[domain] || domain;
+        }
+
+        function getPathName(path) {
+            const names = {
+                'safe': 'Safe Path',
+                'balanced': 'Balanced Path',
+                'high-growth': 'High Growth Path'
+            };
+            return names[path] || path;
+        }
+
+        function updateInfographic() {
+            // Update title
+            document.getElementById('path-title').textContent = `${getPathName(currentState.marketPath)} in ${getDomainName(currentState.domain)}`;
+            
+            // Update key skills
+            const keySkillsContainer = document.getElementById('key-skills');
+            keySkillsContainer.innerHTML = '';
+            
+            // Select top 5 skills for this path (in a real app, this would be data-driven)
+            const topSkills = currentState.skills.length > 0 ? 
+                currentState.skills.slice(0, 5) : 
+                domainSkills[currentState.domain].slice(0, 5);
+            
+            topSkills.forEach(skill => {
+                const skillElement = document.createElement('span');
+                skillElement.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800';
+                skillElement.textContent = skill;
+                keySkillsContainer.appendChild(skillElement);
+            });
+            
+            // Update top companies (mock data)
+            const topCompaniesContainer = document.getElementById('top-companies');
+            topCompaniesContainer.innerHTML = '';
+            
+            const companies = {
+                'tech': ['Tata Consultancy Services', 'Infosys', 'Wipro', 'HCL Technologies', 'Tech Mahindra'],
+                'public-admin': ['UPSC', 'State PSCs', 'Municipal Corporations', 'NITI Aayog', 'Ministry Offices'],
+                'law': ['Amarchand Mangaldas', 'Khaitan & Co', 'AZB & Partners', 'Trilegal', 'Luthra & Luthra'],
+                'journalism': ['The Times of India', 'The Hindu', 'NDTV', 'India Today', 'BBC India']
+            };
+            
+            companies[currentState.domain].forEach(company => {
+                const companyElement = document.createElement('p');
+                companyElement.className = 'text-sm text-gray-500';
+                companyElement.textContent = company;
+                topCompaniesContainer.appendChild(companyElement);
+            });
+            
+            // Update salary projection (mock data)
+            const salaryProgress = document.getElementById('salary-progress');
+            const salaryText = document.getElementById('salary-text');
+            
+            const salaryData = {
+                'safe': { progress: '60%', text: 'Projected growth: ₹6L → ₹15L' },
+                'balanced': { progress: '75%', text: 'Projected growth: ₹8L → ₹20L' },
+                'high-growth': { progress: '90%', text: 'Projected growth: ₹12L → ₹50L+' }
+            };
+            
+            salaryProgress.style.width = salaryData[currentState.marketPath].progress;
+            salaryText.textContent = salaryData[currentState.marketPath].text;
+        }
+
+        function updateRoadmap() {
+            // Update title
+            document.getElementById('roadmap-title').textContent = `${getPathName(currentState.marketPath)} in ${getDomainName(currentState.domain)}`;
+            
+            // Update subtitle
+            const paceNames = {
+                'slow': 'Slow pace',
+                'moderate': 'Moderate pace',
+                'fast': 'Fast pace'
+            };
+            
+            const resourceNames = {
+                'free': 'Free resources',
+                'fa': 'Free + Affordable resources',
+                'paid': 'Premium resources'
+            };
+            
+            document.getElementById('roadmap-subtitle').textContent = 
+                `${paceNames[currentState.learningPace]} • ${resourceNames[currentState.resourceType]}`;
+            
+            // In a real application, we would generate a personalized roadmap here
+            // based on all the user's selections (domain, skills, path, pace, resources)
+        }
+    </script>
+</body>
+</html>
